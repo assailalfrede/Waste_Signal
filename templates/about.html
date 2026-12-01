@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+
+<h2>About the Project</h2>
+
+<section>
+<h3>Problem Statement</h3>
+<p>Some products expire before people use them, which causes waste.</p>
+</section>
+
+<section>
+<h3>Target Users</h3>
+<p>This website is for people who want to reduce product waste.</p>
+</section>
+
+<section>
+<h3>Project Objective</h3>
+<p>Our goal is to help users check the risk of wasting their products.</p>
+</section>
+
+<section>
+<h3>Inputs Used</h3>
+<p>Users enter the product name, type, remaining quantity, expiry date, and usage rate.</p>
+</section>
+
+<section>
+<h3>Expected Output</h3>
+<p>The website shows a predicted waste risk level: Low, Medium, or High, with a suggestion to reduce waste.</p>
+</section>
+
+<section>
+<h3>Group Members and University IDs</h3>
+<div class="table-area">
+<table>
+<thead>
+<tr>
+<th scope="col">Student</th>
+<th scope="col">University ID</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>ليان نايف الحربي</td><td>4451495</td></tr>
+<tr><td>لمى عبدالفتاح بعطوط</td><td>4452546</td></tr>
+<tr><td>جود نواف الجهني</td><td>4451944</td></tr>
+<tr><td>اصايل مشاري الفريدي</td><td>4450840</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h3>Team Contribution</h3>
+<div class="table-area">
+<table>
+<thead>
+<tr>
+<th scope="col">Student</th>
+<th scope="col">Main Part</th>
+<th scope="col">Tasks Completed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ليان نايف الحربي</td>
+<td>Flask Setup and Templates</td>
+<td>Created the Flask app, moved the pages into templates and the CSS and image into static, added the routes for the pages, and wrote the README.</td>
+</tr>
+<tr>
+<td>لمى عبدالفتاح بعطوط</td>
+<td>Form and Server Validation</td>
+<td>Changed the form to submit with POST, wrote the server-side input checks and error messages, and displayed the result on the Home page.</td>
+</tr>
+<tr>
+<td>جود نواف الجهني</td>
+<td>SQLite Database</td>
+<td>Set up Flask-SQLAlchemy with SQLite, created the record model, saved valid records, built the Records page, and tested persistence after restarting Flask.</td>
+</tr>
+<tr>
+<td>اصايل مشاري الفريدي</td>
+<td>ML Model, API and Deployment</td>
+<td>Created the demonstration dataset, trained and evaluated the scikit-learn model, connected it to Flask, built the /predict and /health endpoints, and deployed the app on Render.</td>
+</tr>
+<tr>
+<td>All Members</td>
+<td>Testing and Evidence</td>
+<td>Tested valid and invalid inputs and the API, and prepared the evidence screenshots.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+{% endblock %}

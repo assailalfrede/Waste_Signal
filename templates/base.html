@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WasteSignal - {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <h1 class="site-name">WasteSignal</h1>
+
+            <nav aria-label="Main navigation">
+                <a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}aria-current="page"{% endif %}>Home</a>
+                <a href="{{ url_for('records') }}" {% if request.endpoint == 'records' %}aria-current="page"{% endif %}>Records</a>
+                <a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}aria-current="page"{% endif %}>About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>DS432 - WasteSignal - Taibah University</p>
+            <p>Group Members: Layan, Lama, Joud, Asayel</p>
+        </div>
+    </footer>
+
+</body>
+</html>

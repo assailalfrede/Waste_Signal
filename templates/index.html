@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+        <section class="hero">
+            <h2>WasteSignal – Expiry Waste Risk Estimator</h2>
+
+            <p>
+                Check the risk of wasting your products before they expire.
+                Enter your product information to receive a predicted
+                waste risk level and a suggestion to help reduce waste.
+            </p>
+
+            <img
+                src="{{ url_for('static', filename='images/project-image.jpeg') }}"
+                alt="Cartoon food products illustrating expiry dates and waste reduction"
+                class="project-image"
+            >
+        </section>
+
+        <section id="project-introduction">
+            <h2>Check Your Product's Waste Risk</h2>
+
+            <p>
+                WasteSignal uses product details, expiry dates, and usage
+                rates to estimate whether a product may go to waste before
+                it is fully used.
+            </p>
+
+            <form id="wasteForm" method="post" action="{{ url_for('home') }}" novalidate>
+
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input
+                        type="text"
+                        id="productName"
+                        name="productName"
+                        placeholder="e.g., Milk"
+                        value="{{ form.get('productName', '') }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="productType">Product Type</label>
+                    <select id="productType" name="productType" required>
+                        <option value="">Select a product type</option>
+                        {% for item in product_types %}
+                        <option value="{{ item }}" {% if form.get('productType') == item %}selected{% endif %}>{{ item }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="remainingQuantity">Remaining Quantity</label>
+                    <input
+                        type="number"
+                        id="remainingQuantity"
+                        name="remainingQuantity"
+                        step="any"
+                        placeholder="e.g., 2"
+                        value="{{ form.get('remainingQuantity', '') }}"
+                        required
+                    >
+                    <small>Enter the remaining quantity in units.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="expiryDate">Expiry Date</label>
+                    <input
+                        type="date"
+                        id="expiryDate"
+                        name="expiryDate"
+                        value="{{ form.get('expiryDate', '') }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="usageRate">Usage Rate</label>
+                    <select id="usageRate" name="usageRate" required>
+                        <option value="">Select your usage rate</option>
+                        <option value="High" {% if form.get('usageRate') == 'High' %}selected{% endif %}>High - Used frequently</option>
+                        <option value="Medium" {% if form.get('usageRate') == 'Medium' %}selected{% endif %}>Medium - Used sometimes</option>
+                        <option value="Low" {% if form.get('usageRate') == 'Low' %}selected{% endif %}>Low - Used rarely</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="checkRiskButton">
+                    Check Waste Risk
+                </button>
+
+                {% if errors %}
+                <div id="validationMessage" class="error-message" role="alert">
+                    <ul>
+                        {% for error in errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+            </form>
+        </section>
+
+        <section id="resultSection">
+            <h2>Waste Risk Result</h2>
+
+            <div id="resultArea">
+                {% if record %}
+                <p>
+                    <strong>{{ record.product_name }}:</strong>
+                    <span class="risk-badge risk-{{ record.predicted_risk | lower }}">{{ record.predicted_risk }} Waste Risk</span>
+                </p>
+                <p><strong>Suggestion:</strong> {{ suggestion }}</p>
+                {% else %}
+                <p>
+                    Your result will appear here after you submit
+                    the product information.
+                </p>
+                {% endif %}
+            </div>
+        </section>
+
+        <section id="how-it-works">
+            <h2>How It Works</h2>
+
+            <ol>
+                <li>Enter the product name and type.</li>
+                <li>Provide the remaining quantity and expiry date.</li>
+                <li>Select how frequently you use the product.</li>
+                <li>Click Check Waste Risk to view the predicted result.</li>
+                <li>Use the suggested action to help reduce potential waste.</li>
+            </ol>
+        </section>
+
+{% endblock %}

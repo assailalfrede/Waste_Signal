@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Records{% endblock %}
+
+{% block content %}
+
+        <section>
+            <h2>Saved Product Records</h2>
+
+            {% if records %}
+            <div class="table-area">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Product</th>
+                            <th scope="col">Type</th>
+                            <th scope="col">Remaining Quantity</th>
+                            <th scope="col">Expiry Date</th>
+                            <th scope="col">Usage Rate</th>
+                            <th scope="col">Waste Risk</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in records %}
+                        <tr>
+                            <td>{{ item.product_name }}</td>
+                            <td>{{ item.product_type }}</td>
+                            <td>{{ item.remaining_quantity | round(2) }}</td>
+                            <td>{{ item.expiry_date }}</td>
+                            <td>{{ item.usage_rate }}</td>
+                            <td>{{ item.predicted_risk }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p>No records saved yet.</p>
+            {% endif %}
+        </section>
+
+{% endblock %}

@@ -1,0 +1,302 @@
+/* General Style */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #333333;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* Header */
+header {
+    background-color: #f0f8ff;
+    padding: 15px 0;
+    border-bottom: 2px solid #d9eaf7;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.site-name {
+    color: #800020;
+    margin: 0;
+    font-size: 28px;
+}
+
+/* Navigation */
+nav a {
+    display: inline-block;
+    text-decoration: none;
+    color: #800020;
+    background-color: white;
+    padding: 8px 18px;
+    margin-left: 8px;
+    border-radius: 10px;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+    background-color: #800020;
+    color: white;
+}
+
+/* Main Content */
+main {
+    padding-top: 25px;
+    padding-bottom: 30px;
+}
+
+h2 {
+    color: #800020;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: #800020;
+}
+
+section {
+    background-color: #ffffff;
+    border: 1px solid #d9eaf7;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+/* Home Page */
+.hero {
+    background-color: #f0f8ff;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+}
+
+.hero h2,
+.hero p {
+    width: 100%;
+}
+
+.project-image {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    margin: 10px auto;
+    border-radius: 10px;
+}
+
+/* Form */
+#wasteForm {
+    max-width: 650px;
+    margin: 20px auto;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #333333;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #b8cfe0;
+    border-radius: 7px;
+    font-size: 15px;
+    background-color: white;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border: 2px solid #800020;
+}
+
+small {
+    display: block;
+    margin-top: 5px;
+    color: #666666;
+}
+
+/* Button */
+button {
+    background-color: #800020;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #5e0018;
+}
+
+/* Result */
+#resultSection {
+    background-color: #f0f8ff;
+}
+
+#resultArea {
+    padding: 15px;
+    background-color: white;
+    border: 1px solid #d9eaf7;
+    border-radius: 8px;
+}
+
+/* Validation Message */
+.error-message {
+    color: #b00020;
+    background-color: #fdecee;
+    border: 1px solid #f3b6be;
+    border-radius: 7px;
+    padding: 10px 12px;
+    margin-top: 15px;
+}
+
+.error-message ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+}
+
+.error-message li {
+    margin-bottom: 4px;
+}
+
+/* Risk Badges */
+.risk-badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-weight: bold;
+    color: white;
+}
+
+.risk-low {
+    background-color: #2e7d32;
+}
+
+.risk-medium {
+    background-color: #b26a00;
+}
+
+.risk-high,
+.risk-expired {
+    background-color: #b00020;
+}
+
+.simulated-note {
+    font-style: italic;
+    color: #666666;
+}
+
+/* New record added from the form */
+tbody tr.new-record {
+    background-color: #fff6d6;
+}
+
+/* Lists */
+li {
+    margin-bottom: 10px;
+}
+
+/* Tables */
+.table-area {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid #d9eaf7;
+    text-align: left;
+}
+
+th {
+    background-color: #800020;
+    color: white;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f0f8ff;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+/* Footer */
+footer {
+    background-color: #800020;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+/* Mobile Design */
+@media (max-width: 600px) {
+    header .container {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 4px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    section {
+        padding: 15px;
+    }
+
+    .site-name {
+        font-size: 25px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    th,
+    td {
+        padding: 8px;
+        font-size: 14px;
+    }
+}
